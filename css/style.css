@@ -1,0 +1,175 @@
+:root {
+  --bg: #07090f;
+  --panel: rgba(11, 15, 25, 0.86);
+  --border: rgba(148, 163, 184, 0.24);
+  --accent: #38bdf8;
+  --accent-2: #f43f5e;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #111827 0%, #07090f 68%, #040508 100%);
+  color: var(--text);
+  font-family: var(--font-mono);
+  user-select: none;
+}
+
+#canvasContainer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+canvas:active {
+  cursor: grabbing;
+}
+
+/* Scanlines sutis estilo PS1 */
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.16) 3px,
+    rgba(0, 0, 0, 0.16) 4px
+  );
+}
+
+/* HUD Superior */
+.hud-top {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  gap: 10px;
+}
+
+.tag-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.hint-text {
+  color: var(--muted);
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.top-actions {
+  pointer-events: auto;
+  display: flex;
+  gap: 6px;
+}
+
+/* Barra Inferior de Animacoes */
+.hud-bottom {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  padding: 7px;
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+}
+
+.act-btn {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.78);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.act-btn:hover {
+  color: #ffffff;
+  border-color: rgba(56, 189, 248, 0.65);
+  background: rgba(30, 41, 59, 0.92);
+}
+
+.act-btn.active {
+  color: #04070d;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+}
+
+.act-btn.auto-on {
+  color: #fecdd3;
+  background: rgba(244, 63, 94, 0.22);
+  border-color: var(--accent-2);
+}
+
+@media (max-width: 600px) {
+  .act-btn {
+    font-size: 10px;
+    padding: 7px 9px;
+  }
+  .hint-text {
+    display: none;
+  }
+}

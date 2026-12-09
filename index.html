@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ginzu — Mini-Me PS1 Avatar</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div id="canvasContainer"></div>
+  <div class="crt-overlay"></div>
+
+  <!-- Barra Superior -->
+  <div class="hud-top">
+    <div class="tag-pill">
+      <span class="pulse-dot"></span>
+      <span>GINZU // MINI_ME_PSX</span>
+      <span class="hint-text">· Arraste 360° · Scroll Zoom</span>
+    </div>
+    <div class="top-actions">
+      <button class="act-btn" id="btnResetCam" title="Voltar a camera para a posicao inicial">[ RESETAR CAMERA ]</button>
+    </div>
+  </div>
+
+  <!-- Barra Inferior de Acoes -->
+  <div class="hud-bottom" id="actionBar">
+    <button class="act-btn auto-on" id="btnAuto" data-action="AUTO">AUTO: ON</button>
+    <button class="act-btn active" data-action="IDLE">PARADO</button>
+    <button class="act-btn" data-action="WAVE">ACENAR</button>
+    <button class="act-btn" data-action="LOOK_BACK">OLHAR TRAS</button>
+    <button class="act-btn" data-action="CHAIR">CADEIRA</button>
+    <button class="act-btn" data-action="PHONE">CELULAR</button>
+    <button class="act-btn" data-action="DANCE">MUSICA / DANCA</button>
+  </div>
+
+  <!-- Three.js Core + Avatar -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="./js/avatar.js"></script>
+</body>
+</html>
